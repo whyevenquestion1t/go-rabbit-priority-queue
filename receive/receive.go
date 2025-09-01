@@ -2,7 +2,8 @@ package main
 
 import (
 	"log"
-
+	"time"
+	"bytes"
 	amqp "github.com/rabbitmq/amqp091-go"
 )
 
@@ -47,6 +48,10 @@ func main() {
 	go func() {
 		for d := range msgs {
 			log.Printf("Received a message: %s", d.Body)
+			dotCount := bytes.Count(d.Body, []byte("."))
+			timeToSleep := time.Duration(dotCount)
+			time.Sleep(timeToSleep * time.Second)
+			log.Printf("Done!!")
 		}
 	}()
 
